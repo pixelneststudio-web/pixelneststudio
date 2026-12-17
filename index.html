@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,22 +6,114 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Home | PixelNest Studio</title>
 <meta name="description" content="PixelNest Studio builds mobile-friendly websites for small businesses.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Poppins:wght@600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+
+<link rel="stylesheet" href="style.css?v=6">
 </head>
+
 <body data-page="home">
-<video id="bg" muted loop autoplay playsinline aria-hidden="true"></video>
+
+<video
+  id="bg"
+  muted
+  loop
+  autoplay
+  playsinline
+  webkit-playsinline
+  preload="auto"
+  aria-hidden="true">
+</video>
+
 <div id="veil"></div>
 <canvas id="petals" aria-hidden="true"></canvas>
-<header><a class="logo" href="index.html">PixelNest Studio</a><nav><a href="index.html" aria-current=page>Home</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a></nav></header>
+
+<header>
+  <a class="logo" href="index.html">PixelNest Studio</a>
+  <nav>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
 <main>
-<section class="hero"><h1>Websites that bring you customers.</h1>
-<p>Mobile-friendly websites for small businesses, delivered in as little as 3 days.</p>
-<div><a class="btn" href="pricing.html">See prices</a> <a class="btn ghost" href="contact.html">Start a project</a></div></section>
-<section class="reveal"><h2>Built around your business</h2><div class="plans"><div class="card"><span class="num">✿</span><h3>Made for phones</h3><p>Layouts that are comfortable to read and tap.</p></div><div class="card"><span class="num">❀</span><h3>Easy to contact</h3><p>Booking forms and WhatsApp buttons.</p></div><div class="card"><span class="num">✾</span><h3>Your own look</h3><p>3D-style design made from your images.</p></div></div><p class="more"><a class="btn ghost" href="services.html">All services</a></p></section>
+  <section class="hero">
+    <h1>Websites that bring you customers.</h1>
+    <p>Mobile-friendly websites for small businesses, delivered in as little as 3 days.</p>
+    <div>
+      <a class="btn" href="pricing.html">See prices</a>
+      <a class="btn ghost" href="contact.html">Start a project</a>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Built around your business</h2>
+
+    <div class="plans">
+      <div class="card">
+        <span class="num">✿</span>
+        <h3>Made for phones</h3>
+        <p>Layouts that are comfortable to read and tap.</p>
+      </div>
+
+      <div class="card">
+        <span class="num">❀</span>
+        <h3>Easy to contact</h3>
+        <p>Booking forms and WhatsApp buttons.</p>
+      </div>
+
+      <div class="card">
+        <span class="num">✾</span>
+        <h3>Your own look</h3>
+        <p>3D-style design made from your images.</p>
+      </div>
+    </div>
+
+    <p class="more">
+      <a class="btn ghost" href="services.html">All services</a>
+    </p>
+  </section>
 </main>
-<footer>© 2026 PixelNest Studio. Designed by N@S!M UI.</footer>
+
+<footer>
+  © 2026 PixelNest Studio. Designed by N@S!M UI.
+</footer>
+
 <script src="app.js?v=5"></script>
+
+<script>
+(function () {
+  const video = document.getElementById("bg");
+
+  if (!video) return;
+
+  const mobile = window.matchMedia("(max-width: 767px)").matches;
+
+  // Video files are stored in the repository root.
+  const videoFile = mobile ? "tall.mp4" : "wide.mp4";
+
+  video.src = videoFile;
+  video.muted = true;
+  video.loop = true;
+  video.autoplay = true;
+  video.playsInline = true;
+
+  video.load();
+
+  const playVideo = () => {
+    video.play().catch(() => {
+      console.log("Background video autoplay was blocked by the browser.");
+    });
+  };
+
+  video.addEventListener("canplay", playVideo, { once: true });
+  playVideo();
+})();
+</script>
+
 </body>
 </html>
